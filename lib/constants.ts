@@ -1,6 +1,7 @@
 export const CONTACT = {
   phone: '+919487979832',
   phone2: '+917200841992',
+  callRoutingNumber: process.env.NEXT_PUBLIC_CALL_ROUTING_NUMBER || '+919487979832',
   whatsapp: '+919487979832',
   whatsapp2: '+917200841992',
   email: 'pyinvestigationagency@gmail.com',
