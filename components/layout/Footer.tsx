@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react'
-import { CONTACT } from '@/lib/constants'
+import { callHref, CONTACT } from '@/lib/constants'
 import LogoImage from '@/Images/logo-small.png'
 
 const quickLinks = [
@@ -80,10 +80,10 @@ export default function Footer() {
             <li className="flex items-start gap-3">
               <Phone className="mt-0.5 h-4 w-4 text-brand-gold" />
               <div className="space-y-1">
-                <a href={`tel:${CONTACT.phone}`} className="block transition hover:text-brand-gold">
+                <a href={callHref(CONTACT.phone)} className="block transition hover:text-brand-gold">
                   {CONTACT.phone}
                 </a>
-                <a href={`tel:${CONTACT.phone2}`} className="block transition hover:text-brand-gold">
+                <a href={callHref(CONTACT.phone2)} className="block transition hover:text-brand-gold">
                   {CONTACT.phone2}
                 </a>
               </div>

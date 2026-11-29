@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { MessageCircle, Phone } from 'lucide-react'
-import { CONTACT } from '@/lib/constants'
+import { callHref, CONTACT, whatsappHref } from '@/lib/constants'
 
 function FloatingActionButton({
   href,
@@ -42,14 +42,14 @@ export default function FloatingActions() {
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-3 sm:bottom-6 sm:right-6">
       <FloatingActionButton
-        href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`}
+        href={whatsappHref(CONTACT.whatsappMessage)}
         label="Chat on WhatsApp"
         colorClass="bg-[#25D366]"
         shadowClass="shadow-[0_4px_20px_rgba(37,211,102,0.4)]"
         icon={<MessageCircle className="h-5 w-5 sm:h-6 sm:w-6" />}
       />
       <FloatingActionButton
-        href={`tel:${CONTACT.phone}`}
+        href={callHref(CONTACT.phone)}
         label="Call Us Now"
         colorClass="bg-brand-gold"
         shadowClass="shadow-[0_4px_20px_rgba(212,175,55,0.4)]"

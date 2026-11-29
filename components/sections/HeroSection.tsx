@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import GoldButton from '@/components/ui/GoldButton'
-import { CONTACT } from '@/lib/constants'
+import { callHref, CONTACT } from '@/lib/constants'
 
 const fadeInUp = {
   initial: { opacity: 0, y: 24 },
@@ -62,7 +62,7 @@ export default function HeroSection() {
             Start Investigation →
           </GoldButton>
           <Link
-            href={`tel:${CONTACT.phone}`}
+            href={callHref(CONTACT.phone)}
             className="inline-flex items-center justify-center rounded-sm border border-[#25D366] bg-[#25D366] px-8 py-4 text-sm font-semibold text-brand-black transition duration-300 hover:bg-transparent hover:text-[#25D366]"
           >
             Call Now

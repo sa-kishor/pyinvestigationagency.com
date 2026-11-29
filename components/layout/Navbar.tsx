@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, Phone, X } from 'lucide-react'
 import { useState } from 'react'
-import { CONTACT } from '@/lib/constants'
+import { callHref, CONTACT, whatsappHref } from '@/lib/constants'
 import LogoImage from '@/Images/logo-small.png'
 
 const primaryLinks = [
@@ -100,14 +100,14 @@ export default function Navbar() {
 
             <div className="mt-12 flex items-center justify-between border-t border-brand-border pt-6">
               <a
-                href={`tel:${CONTACT.phone}`}
+                href={callHref(CONTACT.phone)}
                 className="inline-flex items-center gap-2 text-sm text-brand-gold"
               >
                 <Phone className="h-4 w-4" />
                 Call Us
               </a>
               <a
-                href={`https://wa.me/${CONTACT.whatsapp}`}
+                href={whatsappHref(CONTACT.whatsappMessage)}
                 className="rounded border border-brand-gold px-4 py-2 text-sm text-brand-gold"
               >
                 WhatsApp
