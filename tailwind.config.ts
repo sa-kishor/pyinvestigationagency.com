@@ -10,6 +10,9 @@ const config: Config = {
           navy: '#111827',
           gold: '#D4AF37',
           'gold-hover': '#FACC15',
+          // Sampled from the logo background
+          green: '#005225',
+          'green-dark': '#00331A',
           white: '#FFFFFF',
           muted: '#9CA3AF',
           border: 'rgba(212,175,55,0.2)',

@@ -57,11 +57,10 @@ export default function InvestigationGallery() {
               >
                 <Image
                   src={currentImage.image}
-                  alt={currentImage.title}
+                  alt={`${currentImage.title} - ${currentImage.description}`}
                   width={800}
                   height={600}
                   className="h-full w-full object-cover"
-                  priority
                 />
               </motion.div>
             </AnimatePresence>

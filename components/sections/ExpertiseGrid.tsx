@@ -38,7 +38,7 @@ export default function ExpertiseGrid() {
             const Icon = item.icon
             return (
               <RevealOnScroll key={item.label} delay={index * 0.07}>
-                <div className="group rounded-lg border border-brand-border bg-brand-black/35 p-6 text-center transition hover:border-brand-gold/50">
+                <div className="group rounded-lg border border-brand-border bg-brand-black/35 p-6 text-center transition hover:border-brand-gold/50 hover:bg-brand-green/60">
                   <Icon className="mx-auto h-8 w-8 text-brand-gold transition group-hover:scale-110" />
                   <p className="mt-4 text-sm font-medium text-brand-white group-hover:text-brand-gold">
                     {item.label}

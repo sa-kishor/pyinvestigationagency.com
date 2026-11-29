@@ -24,7 +24,7 @@ export default function HeroSection() {
           transition={{ duration: 0.6 }}
           className="text-xs font-semibold tracking-[0.28em] text-brand-muted"
         >
-          TRUSTED INVESTIGATION AGENCY - INDIA
+          PRIVATE INVESTIGATION AGENCY IN PONDICHERRY
         </motion.p>
         <div className="mx-auto mt-4 h-[2px] w-20 bg-brand-gold" />
 

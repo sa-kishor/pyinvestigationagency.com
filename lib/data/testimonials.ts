@@ -30,7 +30,7 @@ export const testimonials: Testimonial[] = [
 ]
 
 export const trustBadges = [
-  { label: 'Years Experience', value: '3+', icon: 'ShieldCheck' },
+  { label: 'Years Experience', value: '5+', icon: 'ShieldCheck' },
   { label: 'Cases Resolved', value: '300+', icon: 'BriefcaseBusiness' },
   { label: 'Confidentiality', value: '100%', icon: 'Lock' },
 ] as const

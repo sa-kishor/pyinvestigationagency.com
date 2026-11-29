@@ -30,7 +30,7 @@ export default function WhyChooseUs() {
             <div className="space-y-6">
               {points.map((point) => (
                 <div key={point.title} className="flex items-start gap-4 rounded-lg border border-brand-border p-5">
-                  <div className="rounded-md border border-brand-border bg-brand-navy p-2">
+                  <div className="h-fit rounded-md border border-brand-gold/30 bg-brand-green p-2">
                     {point.title === '100% Confidentiality' ? (
                       <ShieldCheck className="h-5 w-5 text-brand-gold" />
                     ) : (

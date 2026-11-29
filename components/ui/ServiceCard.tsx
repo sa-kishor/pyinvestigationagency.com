@@ -33,7 +33,7 @@ export default function ServiceCard({ service, compact = true }: ServiceCardProp
   return (
     <Link href={service.slug} className="block h-full" aria-label={`Open ${service.title}`}>
       <GlassCard className="service-card h-full">
-        <div className="mb-5 inline-flex rounded-md border border-brand-border bg-brand-black/40 p-3">
+        <div className="mb-5 inline-flex rounded-md border border-brand-gold/30 bg-brand-green p-3">
           <Icon className="h-6 w-6 text-brand-gold" />
         </div>
         <h3 className="text-lg font-semibold text-brand-white">{service.title}</h3>

@@ -56,10 +56,10 @@ export default function TestimonialsSection() {
             const Icon = iconMap[badge.icon]
             return (
               <RevealOnScroll key={badge.label} delay={index * 0.09}>
-                <div className="rounded-lg border border-brand-border bg-brand-navy/70 px-5 py-6 text-center">
+                <div className="rounded-lg border border-brand-border bg-brand-green/60 px-5 py-6 text-center">
                   <Icon className="mx-auto h-7 w-7 text-brand-gold" />
                   <p className="mt-3 text-2xl font-bold text-brand-white">{badge.value}</p>
-                  <p className="text-sm text-brand-muted">{badge.label}</p>
+                  <p className="text-sm text-gray-200">{badge.label}</p>
                 </div>
               </RevealOnScroll>
             )

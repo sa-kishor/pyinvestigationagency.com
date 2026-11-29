@@ -6,11 +6,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, Phone, X } from 'lucide-react'
 import { useState } from 'react'
 import { CONTACT } from '@/lib/constants'
-import LogoImage from '@/Images/logo.png'
+import LogoImage from '@/Images/logo-small.png'
 
 const primaryLinks = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
   { label: 'Reviews', href: '/reviews' },
 ]
 

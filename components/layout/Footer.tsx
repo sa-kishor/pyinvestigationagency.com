@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react'
 import { CONTACT } from '@/lib/constants'
-import LogoImage from '@/Images/logo.png'
+import LogoImage from '@/Images/logo-small.png'
 
 const quickLinks = [
   { label: 'Home', href: '/' },
@@ -17,13 +17,14 @@ const serviceLinks = [
   { label: 'Pre-Matrimonial Check', href: '/services/pre-matrimonial' },
   { label: 'Employee Verification', href: '/services/employee-verification' },
   { label: 'Post-Matrimonial', href: '/services/post-matrimonial' },
+  { label: 'Forensic Investigation', href: '/services/forensic-investigation' },
   { label: 'Cyber Crime', href: '/services/cyber-crime' },
   { label: 'Asset Tracing', href: '/services/asset-tracing' },
 ]
 
 export default function Footer() {
   return (
-    <footer className="border-t border-brand-border bg-brand-black">
+    <footer className="border-t border-brand-border bg-gradient-to-b from-brand-black to-brand-green-dark">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div>
           <Link href="/" className="inline-flex items-center gap-4">

@@ -4,7 +4,16 @@ import PageHero from '@/components/sections/PageHero'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHeader from '@/components/ui/SectionHeader'
 import ServiceCard from '@/components/ui/ServiceCard'
+import JsonLd from '@/components/seo/JsonLd'
 import { services } from '@/lib/data/services'
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata({
+  title: 'About Us | Py Investigation Agency, Pondicherry',
+  description:
+    'Learn about Py Investigation Agency: our mission, values and confidential, evidence-based approach to investigations in Pondicherry, Tamil Nadu and Bengaluru.',
+  path: '/about',
+})
 
 const values = [
   'Integrity: We operate with complete honesty and transparency.',
@@ -16,6 +25,12 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ])}
+      />
       <PageHero
         title="About Py Investigation Agency"
         subtitle="The premier intelligence agency in Tamil Nadu, Puducherry and Bengaluru."
@@ -47,11 +62,11 @@ export default function AboutPage() {
           </RevealOnScroll>
 
           <RevealOnScroll delay={0.2}>
-            <div className="rounded-xl border border-brand-border bg-brand-card-bg p-8">
+            <div className="rounded-xl border border-brand-border border-l-4 border-l-brand-gold bg-brand-green/40 p-8">
               <h3 className="text-2xl font-semibold text-brand-white">Core Values</h3>
               <ul className="mt-6 space-y-4">
                 {values.map((value) => (
-                  <li key={value} className="flex items-start gap-3 text-sm leading-7 text-brand-muted">
+                  <li key={value} className="flex items-start gap-3 text-sm leading-7 text-gray-200">
                     <span className="mt-3 h-1.5 w-1.5 rounded-full bg-brand-gold" />
                     <span>{value}</span>
                   </li>

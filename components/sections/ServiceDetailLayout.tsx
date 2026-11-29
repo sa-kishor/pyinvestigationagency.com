@@ -2,7 +2,9 @@ import Link from 'next/link'
 import CallbackForm from '@/components/sections/CallbackForm'
 import CTABanner from '@/components/sections/CTABanner'
 import PageHero from '@/components/sections/PageHero'
+import JsonLd from '@/components/seo/JsonLd'
 import type { ServiceItem } from '@/lib/data/services'
+import { breadcrumbJsonLd, serviceJsonLd } from '@/lib/seo'
 
 type ServiceDetailLayoutProps = {
   service: ServiceItem
@@ -25,7 +27,20 @@ export default function ServiceDetailLayout({
 }: ServiceDetailLayoutProps) {
   return (
     <>
-      <PageHero title={service.title} subtitle={service.fullDesc} current={service.title} />
+      <JsonLd data={serviceJsonLd(service)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+          { name: service.title, path: service.slug },
+        ])}
+      />
+      <PageHero
+        title={service.title}
+        subtitle={service.fullDesc}
+        current={service.title}
+        parent={{ label: 'Services', href: '/services' }}
+      />
 
       <section className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-5">

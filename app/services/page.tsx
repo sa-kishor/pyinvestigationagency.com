@@ -2,11 +2,26 @@ import CTABanner from '@/components/sections/CTABanner'
 import PageHero from '@/components/sections/PageHero'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import ServiceCard from '@/components/ui/ServiceCard'
+import JsonLd from '@/components/seo/JsonLd'
 import { services } from '@/lib/data/services'
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata({
+  title: 'Private Investigation Services in Pondicherry & Tamil Nadu',
+  description:
+    'Explore private investigation services in Pondicherry, Tamil Nadu and Bengaluru: matrimonial, corporate, employee, forensic, asset tracing and cyber crime.',
+  path: '/services',
+})
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ])}
+      />
       <PageHero
         title="Our Investigation Services"
         subtitle="Comprehensive, confidential, and result-oriented detective services."

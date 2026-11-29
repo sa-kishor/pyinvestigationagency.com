@@ -4,6 +4,8 @@ import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import Navbar from '@/components/layout/Navbar'
 import LayoutContent from '@/app/LayoutContent'
+import { SITE } from '@/lib/constants'
+import { HOME_SEO, SITE_URL } from '@/lib/seo'
 import './globals.css'
 
 const poppins = Poppins({
@@ -13,19 +15,18 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: 'Py Investigation Agency',
-  description:
-    'Premium private investigation services across Tamil Nadu, Puducherry and Bengaluru with strict confidentiality and evidence-backed reporting.',
-  icons: {
-    icon: '/logo.png',
-    shortcut: '/logo.png',
-    apple: '/logo.png',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: HOME_SEO.title,
+    template: `%s | ${SITE.name}`,
   },
+  description: HOME_SEO.description,
+  applicationName: SITE.name,
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="bg-brand-black">
+    <html lang="en-IN" className="bg-brand-black">
       <body className={`${poppins.className} min-h-screen bg-brand-black text-brand-white antialiased`}>
         <div className="relative flex min-h-screen flex-col">
           <Navbar />

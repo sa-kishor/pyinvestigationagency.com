@@ -1,31 +1,46 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { Star } from 'lucide-react'
 import PageHero from '@/components/sections/PageHero'
+import { JUSTDIAL_URL, justdialReviews } from '@/lib/data/justdialReviews'
+import { testimonials as staticTestimonials } from '@/lib/data/testimonials'
+import { dedupeReviews, reviewTime, type Review } from '@/lib/reviews'
 
-interface Review {
-  id: string
-  name: string
-  rating: number
-  text: string
-  createdAt: string
-}
+const PAGE_SIZE = 12
+
+// Rendered in the initial HTML so search engines see reviews without calling the API
+const siteReviews: Review[] = staticTestimonials.map((t) => ({
+  id: String(t.id),
+  name: t.name,
+  rating: 5,
+  text: t.quote,
+  createdAt: t.date,
+}))
+
+const importedReviews: Review[] = justdialReviews.map((r, index) => ({
+  id: `justdial-${index}`,
+  name: r.name,
+  rating: r.rating,
+  text: r.text,
+  createdAt: r.date,
+  dateLabel: r.date,
+  source: 'justdial',
+}))
 
 export default function ReviewsPage() {
-  const [reviews, setReviews] = useState<Review[]>([])
-  const [loading, setLoading] = useState(true)
+  const [submitted, setSubmitted] = useState<Review[]>(siteReviews)
   const [selectedRating, setSelectedRating] = useState<number | null>(null)
   const [sortBy, setSortBy] = useState('recent')
   const [showForm, setShowForm] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
   useEffect(() => {
     fetchReviews()
-  }, [selectedRating, sortBy])
+  }, [])
 
   const fetchReviews = async () => {
     try {
-      setLoading(true)
       const response = await fetch('/api/testimonials', {
         method: 'GET',
         headers: {
@@ -40,35 +55,31 @@ export default function ReviewsPage() {
       const data = await response.json()
       const testimonials = data.data || []
 
-      // Transform testimonials to Review format - ONLY APPROVED REVIEWS
-      const reviews: Review[] = testimonials
-        .filter((t: any) => t.status === 'APPROVED' || !t.status) // Show approved + old reviews without status
-        .map((t: any) => ({
-          id: String(t.id),
-          name: t.name,
-          rating: t.rating || 5,
-          text: t.quote || t.text || '',
-          createdAt: t.createdAt,
-        }))
-
-      // Apply filters and sorting
-      let filtered = reviews
-      if (selectedRating) {
-        filtered = filtered.filter((r) => r.rating === selectedRating)
-      }
-      if (sortBy === 'highest') {
-        filtered = filtered.sort((a, b) => b.rating - a.rating)
-      } else {
-        filtered = filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-      }
-
-      setReviews(filtered)
+      // ONLY APPROVED REVIEWS (plus old reviews without status)
+      setSubmitted(
+        testimonials
+          .filter((t: any) => t.status === 'APPROVED' || !t.status)
+          .map((t: any) => ({
+            id: String(t.id),
+            name: t.name,
+            rating: t.rating || 5,
+            text: t.quote || t.text || '',
+            createdAt: t.createdAt,
+          }))
+      )
     } catch (error) {
       console.error('Error fetching reviews:', error)
-    } finally {
-      setLoading(false)
     }
   }
+
+  const reviews = useMemo(() => {
+    const matching = dedupeReviews([...submitted, ...importedReviews]).filter(
+      (r) => !selectedRating || r.rating === selectedRating
+    )
+    return matching.sort((a, b) =>
+      sortBy === 'highest' ? (b.rating ?? 0) - (a.rating ?? 0) : reviewTime(b) - reviewTime(a)
+    )
+  }, [submitted, selectedRating, sortBy])
 
   return (
     <>
@@ -124,17 +135,35 @@ export default function ReviewsPage() {
           {showForm && <ReviewForm onSubmit={() => setShowForm(false)} onSuccess={fetchReviews} />}
 
           {/* Reviews List */}
-          {loading ? (
-            <div className="py-12 text-center text-brand-muted">Loading reviews...</div>
-          ) : reviews.length === 0 ? (
+          {reviews.length === 0 ? (
             <div className="py-12 text-center text-brand-muted">No reviews found. Be the first to review!</div>
           ) : (
             <div className="space-y-6">
-              {reviews.map((review) => (
+              {reviews.slice(0, visibleCount).map((review) => (
                 <ReviewCard key={review.id} review={review} />
               ))}
             </div>
           )}
+
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            {visibleCount < reviews.length ? (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                className="inline-flex items-center justify-center rounded-sm border border-brand-gold bg-brand-gold px-8 py-3 text-sm font-semibold text-brand-black transition duration-300 hover:border-brand-gold-hover hover:bg-brand-gold-hover"
+              >
+                Load More Reviews
+              </button>
+            ) : null}
+            <a
+              href={JUSTDIAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-sm border border-brand-gold bg-transparent px-8 py-3 text-sm font-semibold text-brand-gold transition duration-300 hover:bg-brand-gold hover:text-brand-black"
+            >
+              Read Our Reviews on Justdial →
+            </a>
+          </div>
         </div>
       </section>
     </>
@@ -142,29 +171,52 @@ export default function ReviewsPage() {
 }
 
 function ReviewCard({ review }: { review: Review }) {
-  const date = new Date(review.createdAt).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  })
+  const date =
+    review.dateLabel ??
+    new Date(review.createdAt).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    })
 
   return (
     <div className="rounded-lg border border-brand-border bg-brand-navy p-6">
       <div className="mb-4 flex items-start justify-between">
         <div>
           <h3 className="text-lg font-semibold text-brand-white">{review.name}</h3>
-          <p className="text-sm text-brand-muted">{date}</p>
+          <p className="text-sm text-brand-muted">
+            {date}
+            {review.source === 'justdial' ? (
+              <>
+                {' · '}
+                <a
+                  href={JUSTDIAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-brand-gold"
+                >
+                  via Justdial
+                </a>
+              </>
+            ) : null}
+          </p>
         </div>
-        <div className="flex items-center gap-1">
-          {Array.from({ length: review.rating }).map((_, i) => (
-            <Star key={i} className="h-5 w-5 fill-brand-gold text-brand-gold" />
-          ))}
-          {Array.from({ length: 5 - review.rating }).map((_, i) => (
-            <Star key={`empty-${i}`} className="h-5 w-5 text-brand-border" />
-          ))}
-        </div>
+        {review.rating !== null ? (
+          <div className="flex items-center gap-1" role="img" aria-label={`${review.rating} out of 5 stars`}>
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Star
+                key={star}
+                className={`h-5 w-5 ${
+                  star <= Math.round(review.rating ?? 0)
+                    ? 'fill-brand-gold text-brand-gold'
+                    : 'text-brand-border'
+                }`}
+              />
+            ))}
+          </div>
+        ) : null}
       </div>
-      <p className="leading-relaxed text-brand-white">{review.text}</p>
+      <p className="whitespace-pre-line leading-relaxed text-brand-white">{review.text}</p>
     </div>
   )
 }

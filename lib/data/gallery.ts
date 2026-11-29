@@ -1,5 +1,11 @@
 export const galleryImages = [
   {
+    id: 7,
+    title: 'Our Office',
+    description: 'Py Investigation Agency office in Mudaliarpet, Pondicherry',
+    image: '/images/gallery/Our Office.jpg',
+  },
+  {
     id: 1,
     title: 'Corporate Investigation',
     description: 'Thorough corporate fraud investigation',
